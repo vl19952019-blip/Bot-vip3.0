@@ -1,5 +1,12 @@
 import yfinance as yf, time, requests, os
-from datetime import datetime
+from datetime import datetimefrom flask import Flask
+import threading
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "BOT VIP 3.0 LIGADO!"
+port = int(os.environ.get("PORT", 10000))
+threading.Thread(target=lambda: app.run(host='0.0.0.0', port=port)).start()
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "SEU_TOKEN_AQUI")
 TELEGRAM_ID = "5863788955"
