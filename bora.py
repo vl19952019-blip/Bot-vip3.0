@@ -1,5 +1,6 @@
 import yfinance as yf, time, requests, os
-from datetime import datetimefrom flask import Flask
+from datetime import datetime
+from flask import Flask
 import threading
 app = Flask(__name__)
 @app.route('/')
