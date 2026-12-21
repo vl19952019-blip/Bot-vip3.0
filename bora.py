@@ -77,7 +77,7 @@ while True:
     sinais_bons = []
     for s in moedas:
         try:
-            dados = yf.download(s, period="30d", interval="1h", progress=False, auto_adjust=True)
+            dados = baixar_binance(s, period="30d", interval="1h")
             precos = [float(x) for x in dados['Close'].values.flatten()]
             volumes = [float(x) for x in dados['Volume'].values.flatten()]
             preco = precos[-1]
@@ -89,7 +89,7 @@ while True:
             macd = e12 - e26
             sup, inf, media_bol = bollinger(precos)
             try:
-                dados_dia = yf.download(s, period="60d", interval="1d", progress=False, auto_adjust=True)
+                dados_dia=baixar_binance(s,period="60d",interval="1d")
                 precos_dia = [float(x) for x in dados_dia['Close'].values.flatten()]
                 e50_dia = ema(precos_dia, 50)
                 tendencia_dia_subir = precos_dia[-1] > e50_dia
