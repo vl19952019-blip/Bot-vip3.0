@@ -22,7 +22,7 @@ port = int(os.environ.get("PORT", 10000))
 threading.Thread(target=lambda: app.run(host='0.0.0.0', port=port)).start()
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "8561805690:AAG8hHRbMwWf42NSH1o4fNC-MycB-RS9klg")
-TELEGRAM_ID = "5863788955"
+TELEGRAM_ID = "-1005802194102"
 TELEGRAM_CANAL = "@GOOLD7C"
 
 def mandar_telegram(mensagem):
