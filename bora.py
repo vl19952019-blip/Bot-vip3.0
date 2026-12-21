@@ -2,6 +2,18 @@ import yfinance as yf, time, requests, os
 from datetime import datetime
 from flask import Flask
 import threading
+import pandas as pd
+
+def baixar_binance(s, period="30d", interval="1h"):
+    base = s.replace("-USD","") + "USDT"
+    limit = 720 if period=="30d" else 60
+    bin_interval = "1h" if interval=="1h" else "1d"
+    url = f"https://api.binance.com/api/v3/klines?symbol={base}&interval={bin_interval}&limit={limit}"
+    r = requests.get(url, timeout=10)
+    dados = r.json()
+    closes = [float(x[4]) for x in dados]
+    vols = [float(x[5]) for x in dados]
+    return pd.DataFrame({"Close": closes, "Volume": vols})
 app = Flask(__name__)
 @app.route('/')
 def home():
