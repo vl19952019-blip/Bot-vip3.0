@@ -15,7 +15,7 @@ def baixar_binance(s, period="30d", interval="1h"):
     vols = [float(x[5]) for x in dados]
     return pd.DataFrame({"Close": closes, "Volume": vols})
 app = Flask(__name__)
-@app.route('/')
+@app.route('/') 
 def home():
     return "BOT VIP 3.0 LIGADO!"
 port = int(os.environ.get("PORT", 10000))
@@ -23,7 +23,7 @@ threading.Thread(target=lambda: app.run(host='0.0.0.0', port=port)).start()
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "8561805690:AAG8hHRbMwWf42NSH1o4fNC-MycB-RS9klg")
 TELEGRAM_ID = "-1005802194102"
-TELEGRAM_CANAL = "@GOOLD7C"
+TELEGRAM_CANAL = "1005802194102"
 
 def mandar_telegram(mensagem):
     try:
