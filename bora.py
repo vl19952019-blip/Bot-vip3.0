@@ -14,6 +14,7 @@ def baixar_binance(s, period="30d", interval="1h"):
     closes = [float(x[4]) for x in dados]
     vols = [float(x[5]) for x in dados]
     return pd.DataFrame({"Close": closes, "Volume": vols})
+
 app = Flask(__name__)
 @app.route('/') 
 def home():
@@ -21,7 +22,8 @@ def home():
 port = int(os.environ.get("PORT", 10000))
 threading.Thread(target=lambda: app.run(host='0.0.0.0', port=port)).start()
 
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "8561805690:AAG8hHRbMwWf42NSH1o4fNC-MycB-RS9klg")
+# ===== ARRUMADO AQUI =====
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_ID = "-1005802194102"
 TELEGRAM_CANAL = "-1005802194102"
 
@@ -29,8 +31,7 @@ def mandar_telegram(mensagem):
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
         requests.post(url, data={"chat_id": TELEGRAM_ID, "text": mensagem}, timeout=15)
-        requests.post(url, data={"chat_id": TELEGRAM_CANAL, "text": mensagem}, timeout=15)
-        print("SINAL ULTRA mandado!")
+        print("SINAL mandado!")
     except Exception as e:
         print(f"Erro: {e}")
 
@@ -67,10 +68,9 @@ def bollinger(precos, p=20):
     inf = media - 2*desvio
     return sup, inf, media
 
-
 moedas = ["BTC-USD","ETH-USD","SOL-USD","XRP-USD","DOGE-USD","ADA-USD","AVAX-USD","LINK-USD","DOT-USD","TRX-USD","LTC-USD","BCH-USD","NEAR-USD","XLM-USD","ARB-USD","OP-USD","ATOM-USD","FIL-USD","HBAR-USD","INJ-USD","ALGO-USD","SEI-USD","PEPE-USD","SHIB-USD","ONDO-USD","RENDER-USD","TAO-USD","FET-USD","KAS-USD","TIA-USD","STRK-USD","JUP-USD","WLD-USD","ENA-USD","PYTH-USD","BONK-USD","FLOKI-USD","WIF-USD","MEME-USD","ORDI-USD","STX-USD","IMX-USD","GALA-USD","SAND-USD","MANA-USD","AXS-USD","CHZ-USD","GRT-USD","AAVE-USD","UNI-USD","MKR-USD","SNX-USD","COMP-USD","SUSHI-USD","CRV-USD","LDO-USD","RPL-USD","ENS-USD","THETA-USD","EGLD-USD","XTZ-USD","EOS-USD","KAVA-USD","ZEC-USD","DASH-USD","XMR-USD","IOTA-USD","NEO-USD","WAVES-USD","QTUM-USD","ZIL-USD","BAT-USD","ENJ-USD","FLOW-USD","ICP-USD","APE-USD","GMT-USD","DYDX-USD","BLUR-USD","PENDLE-USD","ARKM-USD","JTO-USD","PYR-USD","GMX-USD","RUNE-USD","CELO-USD","ONE-USD","MINA-USD","ROSE-USD","SKL-USD","LRC-USD","ANKR-USD","STORJ-USD","BTT-USD","JASMY-USD","HOT-USD","VET-USD","CAKE-USD"]
 print("BOT VIP 3.0 ULTRA LIGADO!")
-mandar_telegram("BOT VIP 3.0 ULTRA LIGADO 24H! So sinais 90%+")
+mandar_telegram("BOT VIP 3.0 ULTRA LIGADO 24H! So sinais 70%+")
 rodada = 1
 while True:
     print(f"RODADA ULTRA {rodada} - {datetime.now().strftime('%H:%M')}")
@@ -152,7 +152,8 @@ while True:
                 stop = preco * 1.015
             else:
                 continue
-            if chance > 90:
+            # ===== ARRUMADO AQUI: era >90, agora >=70 =====
+            if chance >= 70:
                 sinais_bons.append((chance, s, direcao, entrada, tp1, tp2, tp3, stop))
                 print(f"{s} ULTRA! Chance {chance:.0f}%")
         except Exception as e:
